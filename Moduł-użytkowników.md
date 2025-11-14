@@ -3,14 +3,7 @@ Moduł umożliwia rejestrację i logowanie użytkowników w aplikacji CADR. Mech
 
 Dzięki kontraktom udostępnionym w części Shared projektu (klasy DTO i interfejsy), moduł pozwala także innym komponentom aplikacji zweryfikować tożsamość użytkownika oraz sprawdzić, czy posiada on odpowiednie uprawnienia do wykonania określonych operacji.
 
-### Spis treści
-1. Zakres funkcjonalny
-2. Architektura i logika
-3. Modele danych
-4. Endpoints
-5. Bezpieczeństwo
-
-## 1. Zakres funkcjonalny
+## Zakres funkcjonalny
 - rejestracja nowych użytkowników (email, hasło, imię nazwisko) wraz z potwierdzeniem adresu email
 - logowanie i wydawanie JWTs (access i refresh token w HttpOnly cookies)
 - mechanizm "sesji" do 5 urządzeń jednocześnie
@@ -21,7 +14,7 @@ Dzięki kontraktom udostępnionym w części Shared projektu (klasy DTO i interf
 - zmiana hasła jako opcja dla zalogowanych i niezalogowanych(DO ROZBUDOWY) użytkowników
 - zmiana adresu email i podstawowych informacji o użytkowniku
 
-## 2. Architektura i logika
+## Architektura i logika
 1. Warstwa prezentacji i logiki (interejsy API)
 > Jak w innych modułach, endpointy zaimplementowane są zgodnie z techniką [REPR](https://deviq.com/design-patterns/repr-design-pattern).
 - endpointy zdefiniowane są w `src/Users/Users.Core/Features`
@@ -50,7 +43,7 @@ Serwisy / klasy pomocnicze:
 
     Po udanym zalogowaniu przeglądarka otrzymuje token JWT ważny przez 1 godzinę i w każdej chwili może sprawdzić jego ważność lub stan sesji, wysyłając żądanie do /users/me. Jeśli serwer zwróci kod statusu 401 — Unauthorized, oznacza to, że token wygasł. W takiej sytuacji przeglądarka może wysłać żądanie do /users/refresh, a serwer wyda nową parę tokenów: access (ważny 1 godzinę) i refresh (ważny 7 dni), przy czym stary refresh token zostanie unieważniony: <br><br><img width="500" height="auto" alt="cadr flow refresh" src="https://github.com/user-attachments/assets/15b5e0a8-05e5-47d3-8f58-33550f6859fa" />
 
-## 3. Modele danych
+## Modele danych
 Poniższe encje są podstawą do tworzenia tabel w bazie danych z konfiguracji i migracji EF Core.
 
 ```csharp
@@ -94,9 +87,9 @@ internal class RefreshToken
 ```
 Klasa RefreshToken przechowującą rekordy reprezentujące refresh token, jaki został wydany użytkownikowi przy logowaniu.
 
-## 4. Endpoints
+## Endpoints
   Dokumentacja endpointów znajduje się pod adresem: https://api.cadr.studio/docs/#tag/users
 
-## 5. Bezpieczeństwo
+## Bezpieczeństwo
   - Tokeny access i refresh zabezpieczone są długim losowym ciągniem znaków (przechowywanym w Azure Key Vault) i zakodowane przy użyciu [HMACSHA256](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.hmacsha256?view=net-9.0)
   - Tokeny access i refresh przechowywane są w HTTP-only cookie z flagami secure: true i same-site: Lax lub Strict; takie ustawienia gwarantują bezpieczeństwo przed próbami przechwycenia tokenów przez hakerów - nie są dostępne z poziomu kodu JavaScript i wysyłane są tylko do domeny lub subdomeny, która je wystawiła
