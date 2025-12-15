@@ -53,9 +53,9 @@ Dodatkowe rozszerzenia (NuGet) aplikacji:
 │ │ │ ├── ValueObjects/ - definicje obiektów wartościowych (np. Id)
 │ │ │ ├── Errors.cs - definicje błędów jakie mogą wystąpić przy odpytywaniu punktów końcowych API
 │ │ │ └── UsersModule.cs - rejestracja serwisów i modułu dla modułu wykonywalnego aplikacji
-│ │ └── Users.Tests - projekt testów integracyjnych modułu użytkowników
-│ ├── API - moduł wykonywalny aplikacji (punkt startowy)
-│ └── Shared - projekt testów integracyjnych modułu użytkowników
+│ │ └── Users.Tests/ - projekt testów integracyjnych modułu użytkowników
+│ ├── API/ - moduł wykonywalny aplikacji (punkt startowy)
+│ └── Shared/ - projekt testów integracyjnych modułu użytkowników
 ```
 
 ## Wzorce projektowe
