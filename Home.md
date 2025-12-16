@@ -58,7 +58,26 @@ Dodatkowe rozszerzenia (NuGet) aplikacji:
 │ └── Shared/ - projekt testów integracyjnych modułu użytkowników
 ```
 
+## Architektura
+Aplikacja backend i frontend działają w powszechnie stosowanej architekturze klient-serwer. Dzięki współczesnym technologiom, choć serwer API jest dostępny pod jednym adresem URL w sieci Internet, każde żądanie może być obsłużone przez osobny proces. Umożliwia to łatwe skalowanie horyzontalne, dzięki bezstanowemu charakterowi połączeń, realizowane przez load-balancery lub bramy API, które odpowiednio kierują żądania do dostępnych serwerów.
+
+<img width="500" height="auto" alt="cadr flow refresh_2025-12-16_20-29-17" src="https://github.com/user-attachments/assets/0aab6383-e27e-44aa-b1d9-e018a89d0b25" />
+
 ## Wzorce projektowe
+### REPR (Request-Endpoint-Response)
+Alternatywą dla tradycyjnych Controller-Based API jest podejście Minimal API, realizujące koncepcję REPR, które sprowadza się do prostej, bezpośredniej obsługi żądań HTTP poprzez definiowanie endpointów i odpowiadanie na nie bez konieczności tworzenia pełnych klas kontrolerów, zapewniając większą wydajność i elastyność programowania.
+
+<img width="500" height="auto" alt="cadr flow refresh_2025-12-16_20-38-05" src="https://github.com/user-attachments/assets/86bf5b5c-5ff7-4c8c-973c-2dfca2763014" />
+
+### CQRS (Command Query Responsibility Segregation)
+Dzięki podejściu REPR naturalnie pojawia się możliwość projektowania rozwiązań w duchu CQRS – każdy endpoint ma jasno określoną odpowiedzialność: zapis lub odczyt danych.
+- Command (polecenie) odpowiada za zmianę stanu systemu,
+- Query (zapytanie) odpowiada za odczyt stanu systemu.
+
+<img width="500" height="auto" alt="cadr flow refresh_2025-12-16_20-50-15" src="https://github.com/user-attachments/assets/8dad526a-111b-4eb5-9ac8-dff65232f98d" />
+
+### SOLID, DRY, YAGNI
+Dobrze znane zasady programowania poprawiające jakość kodu.
 
 ## Utrzymywanie aplikacji
 Platforma .NET, rozwijana przez społeczność na licencji open source, której rozwój koordynowany jest przez jej pierwotnego twórcę – firmę Microsoft – doskonale integruje się z chmurową platformą Microsoft Azure.
